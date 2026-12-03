@@ -1,0 +1,104 @@
+{
+  "id": "/",
+  "name": "زعفران و خشکبار صداقت",
+  "short_name": "زعفران و خشکبار صداقت",
+  "description": "اپلیکیشن رسمی و مستقل فروشگاه زعفران سوپرنگین، زرشک پفکی حاجی‌آباد و خشکبار صادراتی صداقت به مدیریت جواد وندی",
+  "theme_color": "#1C1917",
+  "background_color": "#1C1917",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "fullscreen",
+    "window-controls-overlay"
+  ],
+  "orientation": "portrait",
+  "dir": "rtl",
+  "lang": "fa",
+  "start_url": "/",
+  "scope": "/",
+  "prefer_related_applications": false,
+  "categories": [
+    "shopping",
+    "food",
+    "news"
+  ],
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/saffron-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/saffron-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/saffron-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "محصولات زعفران و خشکبار",
+      "short_name": "محصولات",
+      "description": "مشاهده و خرید مستقیم زعفران و خشکبار صداقت",
+      "url": "/?section=divar",
+      "icons": [
+        {
+          "src": "/pwa-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "قیمت روز زعفران",
+      "short_name": "قیمت زعفران",
+      "description": "تابلو قیمت روز مثقال و کیلو زعفران",
+      "url": "/?section=saffron",
+      "icons": [
+        {
+          "src": "/pwa-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "سوپرهوش مصنوعی",
+      "short_name": "هوش مصنوعی",
+      "description": "گفتگو با سوپرهوش مصنوعی جامع فارسی",
+      "url": "/?section=ai",
+      "icons": [
+        {
+          "src": "/pwa-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}
