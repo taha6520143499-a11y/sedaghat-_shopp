@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="google-site-verification" content="drfNiY2B3OrnufBPUBxYAbj5jdMyInM4fSZ96JUL6D8" />
   <meta name="google-site-verification" content="MgXxeMx6cTS1Xv3FrdyyR5N9Ee5aEJToqpuvEmY8Zw8" />
   <meta name="description" content="فروشگاه زعفران و خشکبار صداقت (مدیریت جواد وندی) - خرید مستقیم زعفران سوپرنگین، سرگل قائنات و زرشک پفکی خراسان جنوبی." />
   <meta name="robots" content="index, follow" />
@@ -2744,25 +2745,25 @@
       var basePost = 0;
       var weightBracketLabel = 'بسته سبک (تا ۵۰۰ گرم)';
       if (gross <= 500) {
-        basePost = zone === 'in_province' ? 15500 : (zone === 'adjacent' ? 20500 : 22900);
+        basePost = zone === 'in_province' ? 21500 : (zone === 'adjacent' ? 26500 : 37500);
       } else if (gross <= 1000) {
-        basePost = zone === 'in_province' ? 20500 : (zone === 'adjacent' ? 28500 : 32000);
+        basePost = zone === 'in_province' ? 28000 : (zone === 'adjacent' ? 40000 : 45750);
         weightBracketLabel = 'بسته استاندارد (۵۰۰ گرم تا ۱ کیلو)';
       } else if (gross <= 2000) {
-        basePost = zone === 'in_province' ? 29000 : (zone === 'adjacent' ? 37000 : 41200);
+        basePost = zone === 'in_province' ? 39000 : (zone === 'adjacent' ? 53000 : 62000);
         weightBracketLabel = 'بسته متوسط (۱ تا ۲ کیلوگرم)';
       } else {
-        var base2kg = zone === 'in_province' ? 29000 : (zone === 'adjacent' ? 37000 : 41200);
+        var base2kg = zone === 'in_province' ? 39000 : (zone === 'adjacent' ? 53000 : 62000);
         var extraKg = Math.ceil((gross - 2000) / 1000);
-        var perKg = zone === 'in_province' ? 9000 : (zone === 'adjacent' ? 12000 : 15000);
+        var perKg = zone === 'in_province' ? 12000 : (zone === 'adjacent' ? 16000 : 20000);
         basePost = base2kg + extraKg * perKg;
         weightBracketLabel = 'بسته سنگین (' + (gross / 1000).toFixed(1) + ' کیلوگرم)';
       }
       if (isMetro) basePost = Math.round(basePost * 1.15);
-      var cartonFee = gross > 1000 ? 22000 : 14000;
-      var insuranceFee = Math.min(45000, Math.max(4000, Math.round(subtotal * 0.0015)));
-      var taxFee = Math.round((basePost + insuranceFee) * 0.10);
-      var shipCost = Math.ceil((basePost + cartonFee + insuranceFee + taxFee) / 1000) * 1000;
+      var cartonFee = gross > 1000 ? 28000 : 18000;
+      var insuranceFee = Math.max(4000, Math.round(subtotal * 0.002));
+      var taxFee = Math.round((basePost + cartonFee + insuranceFee) * 0.10);
+      var shipCost = basePost + cartonFee + insuranceFee + taxFee;
 
       return {
         shippingCost: shipCost,
@@ -2889,7 +2890,7 @@
       html +=
         '<div style="background:#FAF8F5;border:1px solid #E6E0D6;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;font-size:13px;">' +
           '<div style="display:flex;justify-content:space-between;color:#6B635B;"><span>جمع مبلغ کالاها:</span><strong>' + toFaNum(subtotal) + ' تومان</strong></div>' +
-          '<div style="display:flex;justify-content:space-between;color:#1C1917;"><span>📮 هزینه پست پیشتاز تاپین (' + toFaNum(tapin.totalGrossGrams) + ' گرم · ' + selectedProv + '):</span><strong style="color:#9E1B1B;">' + toFaNum(tapin.shippingCost) + ' تومان</strong></div>' +
+          '<div style="display:flex;justify-content:space-between;color:#1C1917;"><span>📮 پست پیشتاز تاپین (' + toFaNum(tapin.totalGrossGrams) + ' گرم · ' + selectedProv + ' · شامل ' + toFaNum(tapin.insuranceFee) + ' ت بیمه):</span><strong style="color:#9E1B1B;">' + toFaNum(tapin.shippingCost) + ' تومان</strong></div>' +
           '<div style="display:flex;justify-content:space-between;align-items:center;padding-top:8px;margin-top:4px;border-top:1px dashed #D6CFC2;font-size:15px;font-weight:900;color:#15803D;"><span>مبلغ کل قابل پرداخت:</span><span>' + toFaNum(grandTotal) + ' تومان</span></div>' +
         '</div>';
       listEl.innerHTML = html;
@@ -2898,17 +2899,19 @@
         tapinBox.innerHTML =
           '<div style="background:#FFFBEB;border:1px solid #D4AF37;border-radius:12px;padding:12px 14px;font-size:11.5px;line-height:1.9;">' +
             '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">' +
-              '<strong style="color:#92400E;font-size:12.5px;">📮 محاسبه دقیق کرایه پست پیشتاز (بر اساس تعرفه تاپین / شرکت ملی پست ۱۴۰۵)</strong>' +
+              '<strong style="color:#92400E;font-size:12.5px;">📮 محاسبه دقیق تعرفه کامل پست پیشتاز تاپین (با بیمه و بدون تخفیف)</strong>' +
               '<a href="https://tapin.ir" target="_blank" rel="noopener noreferrer" style="background:#1C1917;color:#D4AF37;padding:3px 9px;border-radius:6px;font-size:10.5px;font-weight:bold;text-decoration:none;">🌐 سایت رسمی تاپین (tapin.ir)</a>' +
             '</div>' +
             '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:6px;color:#44403C;">' +
-              '<div><strong>وزن خالص کالاها:</strong> ' + toFaNum(tapin.netWeightGrams) + ' گرم</div>' +
-              '<div><strong>وزن با کارتن پستی:</strong> ' + toFaNum(tapin.totalGrossGrams) + ' گرم (' + tapin.weightBracketLabel + ')</div>' +
+              '<div><strong>وزن با کارتن پستی:</strong> ' + toFaNum(tapin.totalGrossGrams) + ' گرم (خالص ' + toFaNum(tapin.netWeightGrams) + ' گرم)</div>' +
               '<div><strong>مبدا ← مقصد:</strong> زیرکوه خراسان جنوبی ← ' + tapin.zoneLabel + (tapin.isMetro ? ' (ضریب کلان‌شهر)' : '') + '</div>' +
-              '<div><strong>بیمه + کارتن + مالیات:</strong> ' + toFaNum(tapin.insuranceFee + tapin.packagingCartonFee + tapin.taxAndTapinFee) + ' تومان</div>' +
+              '<div><strong>کرایه پایه پست:</strong> ' + toFaNum(tapin.basePostCost) + ' تومان</div>' +
+              '<div><strong>بیمه کامل مرسوله (۲ در هزار):</strong> <span style="color:#15803D;font-weight:800;">' + toFaNum(tapin.insuranceFee) + ' تومان</span></div>' +
+              '<div><strong>کارتن و بسته‌بندی:</strong> ' + toFaNum(tapin.packagingCartonFee) + ' تومان</div>' +
+              '<div><strong>مالیات ارزش افزوده (۱۰٪):</strong> ' + toFaNum(tapin.taxAndTapinFee) + ' تومان</div>' +
             '</div>' +
             '<div style="margin-top:6px;padding-top:6px;border-top:1px dashed #FDE68A;display:flex;justify-content:space-between;font-weight:900;color:#9E1B1B;font-size:12.5px;">' +
-              '<span>جمع کرایه پستی تاپین برای این سبد خرید:</span>' +
+              '<span>جمع دقیق کرایه پستی تاپین (با بیمه و بدون تخفیف):</span>' +
               '<span>' + toFaNum(tapin.shippingCost) + ' تومان</span>' +
             '</div>' +
           '</div>';
