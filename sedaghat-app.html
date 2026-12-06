@@ -109,30 +109,37 @@
     button, input, select, textarea { font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, sans-serif !important; }
     button { cursor: pointer; }
     .ticker-bar { background: #1C1917; color: #FAF8F5; border-bottom: 1px solid rgba(255,255,255,0.1); font-size: 11px; padding: 6px 12px; overflow-x: auto; white-space: nowrap; -webkit-overflow-scrolling: touch; }
-    .ticker-inner { max-width: 1360px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .ticker-inner { max-width: 1360px; width: 100%; min-width: max-content; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
     .ticker-left { display: flex; align-items: center; gap: 14px; }
+    .ticker-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .ticker-gold { color: #D4AF37; font-weight: bold; }
     .ticker-item { background: none; border: none; color: #FAF8F5; font-size: 11px; display: inline-flex; align-items: center; gap: 5px; }
     .badge-nofilter { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 99px; background: rgba(21,128,61,0.3); border: 1px solid rgba(74,222,128,0.45); color: #4ADE80; font-weight: bold; font-size: 10px; }
     .dot-pulse { width: 6px; height: 6px; border-radius: 50%; background: #4ADE80; display: inline-block; }
-    .site-header { position: sticky; top: 0; z-index: 30; background: rgba(255,255,255,0.97); backdrop-filter: blur(8px); border-bottom: 1px solid #E6E0D6; box-shadow: 0 1px 4px rgba(0,0,0,0.04); }
-    .header-inner { max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; }
+    .site-header { position: sticky; top: 0; z-index: 30; background: rgba(255,255,255,0.97); backdrop-filter: blur(8px); border-bottom: 1px solid #E6E0D6; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+    .header-inner { max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; }
     .header-right { display: flex; align-items: center; gap: 8px; flex: 1 1 100%; min-width: 0; flex-wrap: wrap; }
-    @media (min-width: 768px) { .header-right { flex: 1 1 260px; flex-wrap: nowrap; gap: 10px; } .header-inner { padding: 10px 16px; gap: 10px; } }
-    .brand-btn { background: none; border: none; display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 900; color: #9E1B1B; white-space: nowrap; flex-shrink: 0; }
-    @media (min-width: 480px) { .brand-btn { font-size: 18px; gap: 8px; } }
+    @media (min-width: 768px) {
+      .header-inner { flex-wrap: nowrap; padding: 10px 16px; gap: 12px; }
+      .header-right { flex: 1 1 auto; flex-wrap: nowrap; gap: 10px; min-width: 0; }
+    }
+    .brand-btn { background: none; border: none; display: inline-flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 900; color: #9E1B1B; white-space: nowrap; flex-shrink: 0; padding: 2px 0; }
+    @media (min-width: 480px) { .brand-btn { font-size: 17px; gap: 8px; } }
+    @media (min-width: 1024px) { .brand-btn { font-size: 19px; } }
     .search-wrap { position: relative; flex: 1 1 180px; min-width: 0; max-width: 100%; }
-    @media (min-width: 768px) { .search-wrap { max-width: 440px; } }
-    .search-input { width: 100%; max-width: 100%; min-width: 0; padding: 9px 12px; background: #F3EFEA; border: 1px solid #E6E0D6; border-radius: 10px; font-size: 12px; color: #1C1917; outline: none; }
+    @media (min-width: 768px) { .search-wrap { max-width: 460px; } }
+    .search-input { width: 100%; max-width: 100%; min-width: 0; padding: 8px 12px; background: #F3EFEA; border: 1px solid #D4AF37; border-radius: 10px; font-size: 12px; color: #1C1917; outline: none; }
     .search-input:focus { border-color: #9E1B1B; background: #fff; }
-    .header-nav { display: none; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; }
-    @media (min-width: 960px) { .header-nav { display: flex; } }
-    .nav-btn { padding: 8px 11px; border-radius: 8px; border: none; background: transparent; color: #6B635B; display: flex; align-items: center; gap: 5px; white-space: nowrap; font-weight: 700; }
-    .nav-btn.active { background: rgba(158,27,27,0.1); color: #9E1B1B; font-weight: 800; }
-    .header-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; width: 100%; justify-content: flex-start; }
-    @media (min-width: 640px) { .header-actions { width: auto; justify-content: flex-end; } }
-    .btn-outline { padding: 7px 10px; font-size: 11px; font-weight: 700; color: #1C1917; background: #FAF8F5; border: 1px solid #E6E0D6; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap; min-height: 36px; }
-    .btn-primary { padding: 7px 12px; font-size: 11px; font-weight: 800; color: #fff; background: #9E1B1B; border: none; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap; min-height: 36px; }
+    .header-nav-bar { display: none; border-top: 1px solid rgba(230,224,214,0.85); background: rgba(250,248,245,0.95); }
+    @media (min-width: 960px) { .header-nav-bar { display: block; } }
+    .header-nav { max-width: 1360px; margin: 0 auto; padding: 6px 16px; display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .nav-btn { padding: 6px 10px; border-radius: 8px; border: none; background: transparent; color: #6B635B; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; font-weight: 700; flex-shrink: 0; }
+    .nav-btn:hover { background: rgba(255,255,255,0.85); color: #1C1917; }
+    .nav-btn.active { background: rgba(158,27,27,0.12); color: #9E1B1B; font-weight: 800; }
+    .header-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; width: 100%; justify-content: flex-end; }
+    @media (min-width: 768px) { .header-actions { width: auto; flex-wrap: nowrap; flex-shrink: 0; } }
+    .btn-outline { padding: 7px 10px; font-size: 11px; font-weight: 700; color: #1C1917; background: #FAF8F5; border: 1px solid #E6E0D6; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap; min-height: 36px; flex-shrink: 0; }
+    .btn-primary { padding: 7px 12px; font-size: 11px; font-weight: 800; color: #fff; background: #9E1B1B; border: none; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap; min-height: 36px; flex-shrink: 0; }
     .main-wrap { flex: 1; max-width: 1360px; width: 100%; margin: 0 auto; padding: 12px 10px; }
     @media (min-width: 768px) { .main-wrap { padding: 24px 20px; } }
     .tab-view { display: none; width: 100%; min-width: 0; }
@@ -142,7 +149,7 @@
     .sidebar-sticky { order: 2; width: 100%; min-width: 0; }
     @media (min-width: 1024px) {
       .divar-layout { display: grid; grid-template-columns: 290px 1fr; gap: 24px; align-items: start; }
-      .sidebar-sticky { order: 1; position: sticky; top: 82px; }
+      .sidebar-sticky { order: 1; position: sticky; top: 112px; }
       .divar-main-col { order: 2; }
     }
     .mobile-cat-scroll { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px; -webkit-overflow-scrolling: touch; }
@@ -281,7 +288,7 @@
           <span class="ticker-gold">۱۱۰٬۰۰۰ تومان</span>
         </button>
       </div>
-      <div style="display:flex;align-items:center;gap:10px;">
+      <div class="ticker-right">
         <span class="badge-nofilter"><span class="dot-pulse"></span> بدون فیلتر (اینترنت ملی و عادی)</span>
         <span>·</span>
         <span>مدیریت: جواد وندی</span>
@@ -294,28 +301,31 @@
     <div class="header-inner">
       <div class="header-right">
         <button type="button" class="brand-btn" onclick="switchSection('divar');filterCategory('all');">
+          <span style="display:inline-flex;width:28px;height:28px;border-radius:8px;background:#9E1B1B;color:#FDE68A;align-items:center;justify-content:center;font-size:15px;border:1.5px solid #D4AF37;flex-shrink:0;">🌸</span>
           <span>زعفران و خشکبار صداقت</span>
         </button>
         <div class="search-wrap">
-          <input type="text" id="searchInput" class="search-input" placeholder="جستجو در همه محصولات زعفران و خشکبار صداقت (زعفران، زرشک، پسته...)" oninput="switchSection('divar');renderProducts();" />
+          <input type="text" id="searchInput" class="search-input" placeholder="🔍 جستجو در همه محصولات زعفران و خشکبار صداقت..." oninput="switchSection('divar');renderProducts();" />
         </div>
       </div>
+      <div class="header-actions">
+        <button type="button" id="pendingVerifyTopBtn" class="btn-outline" style="display:none;background:#FFFBEB;border-color:#F59E0B;color:#B45309;font-weight:800;" onclick="switchSection('verify')">⏳ تایید واریز</button>
+        <button type="button" class="btn-outline" onclick="switchSection('tracking')">📦 پیگیری مرسوله</button>
+        <button type="button" class="btn-outline" style="color:#15803D;font-weight:800;" onclick="switchSection('admin')">🔐 مدیریت</button>
+        <button type="button" class="btn-primary" id="cartTopBtn" onclick="switchSection('cart')">🛍️ سبد خرید (۰)</button>
+      </div>
+    </div>
+    <div class="header-nav-bar">
       <nav class="header-nav">
         <button type="button" id="nav-divar" class="nav-btn active" onclick="switchSection('divar')">🏪 محصولات</button>
         <button type="button" id="nav-crypto" class="nav-btn" onclick="switchSection('crypto')">🪙 قیمت روز زعفران</button>
-        <button type="button" id="nav-guide" class="nav-btn" style="color:#15803D;font-weight:bold;" onclick="switchSection('guide')">🌿 شناخت زعفران و تشخیص اصل</button>
+        <button type="button" id="nav-guide" class="nav-btn" style="color:#15803D;" onclick="switchSection('guide')">🌿 شناخت زعفران و تشخیص اصل</button>
         <button type="button" id="nav-tracking" class="nav-btn" onclick="switchSection('tracking')">📦 پیگیری مرسوله پستی</button>
         <button type="button" id="nav-news" class="nav-btn" onclick="switchSection('news')">📰 اخبار ایران و جهان</button>
         <button type="button" id="nav-ai" class="nav-btn" onclick="switchSection('ai')">✨ سوپرهوش مصنوعی</button>
         <button type="button" id="nav-account" class="nav-btn" onclick="switchSection('account')">👤 حساب من و خدمات</button>
-        <button type="button" id="nav-admin" class="nav-btn" style="color:#15803D;font-weight:bold;" onclick="switchSection('admin')">🔐 مدیریت</button>
+        <button type="button" id="nav-admin" class="nav-btn" style="color:#15803D;" onclick="switchSection('admin')">🔐 مدیریت فروشگاه</button>
       </nav>
-      <div class="header-actions">
-        <button type="button" id="pendingVerifyTopBtn" class="btn-outline" style="display:none;background:#FFFBEB;border-color:#F59E0B;color:#B45309;font-weight:800;" onclick="switchSection('verify')">⏳ در حال تایید واریز</button>
-        <button type="button" class="btn-outline" onclick="switchSection('tracking')">📦 پیگیری مرسوله</button>
-        <button type="button" class="btn-outline" style="color:#15803D;font-weight:bold;" onclick="switchSection('admin')">🔐 مدیریت</button>
-        <button type="button" class="btn-primary" id="cartTopBtn" onclick="switchSection('cart')">🛍️ سبد خرید (۰)</button>
-      </div>
     </div>
   </header>
   <!-- Live Second-by-Second Market & Dispatch Ticker Bar (Without Online Buyers Count) -->
@@ -532,6 +542,7 @@
             <span>نمونه‌های آماده تست سریع:</span>
             <button type="button" onclick="fillAndTrackPostal('184920485910284759281724')" style="padding:6px 8px;background:rgba(21,128,61,0.1);color:#15803D;border:1px solid rgba(21,128,61,0.25);border-radius:6px;font-weight:bold;cursor:pointer;word-break:break-all;text-align:right;">📮 بارکد نمونه ۲۴ رقمی پست: ۱۸۴۹۲۰۴۸۵۹۱۰۲۸۴۷۵۹۲۸۱۷۲۴</button>
             <button type="button" onclick="fillAndTrackPostal('SD-1042')" style="padding:4px 8px;background:#FAF8F5;border:1px solid #E6E0D6;border-radius:6px;cursor:pointer;">کد فاکتور: SD-1042</button>
+            <button type="button" onclick="openPostIrTrackingFromInput()" style="padding:6px 10px;background:#1D4ED8;color:#fff;border:none;border-radius:6px;font-weight:bold;cursor:pointer;">🌐 پیگیری مستقیم در سایت post.ir ↗</button>
           </div>
         </div>
 
@@ -815,7 +826,7 @@
               <input type="tel" id="chkCustomerPhone" class="search-input" style="background:#fff;" dir="ltr" placeholder="0915..." />
             </div>
             <div>
-              <label style="font-size:11px;font-weight:bold;display:block;margin-bottom:4px;">استان مقصد (جهت محاسبه تعرفه پست پیشتاز کد۲۴) *</label>
+              <label style="font-size:11px;font-weight:bold;display:block;margin-bottom:4px;">استان مقصد (جهت محاسبه نرخ‌نامه شرکت ملی پست) *</label>
               <select id="chkProvince" onchange="renderCartSection()" class="search-input" style="background:#fff;">
                 <option value="خراسان جنوبی">خراسان جنوبی</option>
                 <option value="خراسان رضوی">خراسان رضوی</option>
@@ -859,7 +870,7 @@
             <input type="text" id="chkAddress" class="search-input" style="background:#fff;" placeholder="آدرس کامل جهت تحویل مامور پست پیشتاز..." />
           </div>
 
-          <div id="cod24ShippingBreakdownBox" style="margin-bottom:14px;"></div>
+          <div id="postIrShippingBreakdownBox" style="margin-bottom:14px;"></div>
 
           <h3 style="font-size:15px;font-weight:900;color:#1C1917;margin-bottom:10px;">💳 ۲. پرداخت اینترنتی (کارت به کارت / حواله شبا)</h3>
 
@@ -2204,7 +2215,7 @@
       // Update top ticker-left bar
       var tickerLeft = document.querySelector('.ticker-left');
       if (tickerLeft && Array.isArray(ALL_RATES) && ALL_RATES.length > 0) {
-        var tHtml = '<span class="ticker-gold">🪙 نرخ روز زعفران و خشکبار خشکبار صداقت:</span>';
+        var tHtml = '<span class="ticker-gold">🪙 نرخ روز زعفران و خشکبار صداقت:</span>';
         var maxItems = Math.min(4, ALL_RATES.length);
         for (var j = 0; j < maxItems; j++) {
           var tr = ALL_RATES[j];
@@ -2736,14 +2747,14 @@
       return 1000;
     }
 
-    function calculateStandaloneCod24Shipping(cartItems, province, subtotal) {
+    function calculateStandalonePostIrShipping(cartItems, province, subtotal) {
       if (!cartItems || cartItems.length === 0 || subtotal <= 0) {
         return {
           shippingCost: 0, netWeightGrams: 0, packagingTareGrams: 0, totalGrossGrams: 0,
           weightBracketLabel: '۰ گرم', cartonSizeLabel: 'بدون کارتن',
           zoneLabel: 'درون‌استانی (خراسان جنوبی)', isMetro: false, metroSurchargePercent: 0,
-          basePostCost: 0, packagingCartonFee: 0, insuranceFee: 0,
-          insuranceTierLabel: 'بیمه پایه', postalServiceFee: 0, taxAndCod24Fee: 0
+          basePostCost: 0, packagingCartonFee: 0, declaredValueToman: 0, insuranceFee: 0,
+          insuranceTierLabel: 'پایه تا ۴ میلیون', vatFee: 0
         };
       }
       var netGrams = 0;
@@ -2762,45 +2773,45 @@
       var capMetroList = ['تهران', 'البرز'];
       var otherMetroList = ['خراسان رضوی', 'اصفهان', 'فارس', 'آذربایجان شرقی', 'خوزستان', 'قم'];
       var zone = (prov === 'خراسان جنوبی') ? 'in_province' : (adjList.indexOf(prov) !== -1 ? 'adjacent' : 'non_adjacent');
-      var zoneLabel = zone === 'in_province' ? 'درون‌استانی (خراسان جنوبی)' : (zone === 'adjacent' ? ('استان همجوار (' + prov + ')') : ('سایر استان‌ها / غیرهمجوار (' + prov + ')'));
+      var zoneLabel = zone === 'in_province' ? 'درون‌استانی (خراسان جنوبی)' : (zone === 'adjacent' ? ('برون‌استانی همجوار (' + prov + ')') : ('برون‌استانی غیرهمجوار (' + prov + ')'));
       var metroPct = capMetroList.indexOf(prov) !== -1 ? 20 : (otherMetroList.indexOf(prov) !== -1 ? 15 : 0);
       var isMetro = metroPct > 0;
 
-      // تعرفه رسمی ۱۴۰۵ پست پیشتاز و کد۲۴ (بدون اعمال تخفیف)
+      // نرخ‌نامه رسمی ۱۴۰۵ شرکت ملی پست (post.ir) - بدون اجرت بسته‌بندی و بدون حق ثبت/پیامک
       var basePost = 0;
-      var weightBracketLabel = 'بسته سبک (تا ۵۰۰ گرم)';
-      var cartonSizeLabel = 'کارتن سایز ۱ + اجرت بسته‌بندی';
-      var cartonFee = 20000; // ۱۵,۰۰۰ کارتن سایز ۱ + ۵,۰۰۰ اجرت بسته‌بندی
+      var weightBracketLabel = 'پاکت / بسته سبک (تا ۵۰۰ گرم)';
+      var cartonSizeLabel = 'کارتن پستی سایز ۱';
+      var cartonFee = 15000; // بهای کارتن سایز ۱
 
       if (gross <= 500) {
-        basePost = zone === 'in_province' ? 68000 : (zone === 'adjacent' ? 76500 : 85000);
+        basePost = zone === 'in_province' ? 70000 : (zone === 'adjacent' ? 80000 : 90000);
       } else if (gross <= 1000) {
         basePost = zone === 'in_province' ? 80000 : (zone === 'adjacent' ? 90000 : 100000);
         weightBracketLabel = 'بسته استاندارد (۵۰۰ گرم تا ۱ کیلوگرم)';
-        cartonSizeLabel = 'کارتن سایز ۲ + اجرت بسته‌بندی';
-        cartonFee = 27000; // ۲۲,۰۰۰ کارتن سایز ۲ + ۵,۰۰۰ اجرت بسته‌بندی
+        cartonSizeLabel = 'کارتن پستی سایز ۲';
+        cartonFee = 22000; // بهای کارتن سایز ۲
       } else if (gross <= 2000) {
         basePost = zone === 'in_province' ? 92500 : (zone === 'adjacent' ? 105500 : 117500);
         weightBracketLabel = 'بسته متوسط (۱ تا ۲ کیلوگرم)';
-        cartonSizeLabel = 'کارتن سایز ۳ + اجرت بسته‌بندی';
-        cartonFee = 40000; // ۳۵,۰۰۰ کارتن سایز ۳ + ۵,۰۰۰ اجرت بسته‌بندی
+        cartonSizeLabel = 'کارتن پستی سایز ۳';
+        cartonFee = 35000; // بهای کارتن سایز ۳
       } else {
-        var base2kg = zone === 'in_province' ? 92500 : (zone === 'adjacent' ? 105500 : 117500);
-        var extraKg = Math.ceil((gross - 2000) / 1000);
+        var base1kg = zone === 'in_province' ? 80000 : (zone === 'adjacent' ? 90000 : 100000);
+        var extraKg = Math.ceil((gross - 1000) / 1000);
         var perKg = zone === 'in_province' ? 12500 : (zone === 'adjacent' ? 15500 : 17500);
-        basePost = base2kg + extraKg * perKg;
-        weightBracketLabel = 'بسته سنگین (' + (gross / 1000).toFixed(1) + ' کیلوگرم با کارتن)';
-        cartonSizeLabel = 'کارتن سایز ۴ به بالا + اجرت بسته‌بندی';
-        cartonFee = 55000; // ۴۷,۰۰۰ کارتن سایز ۴ + ۸,۰۰۰ اجرت بسته‌بندی مصوب
+        basePost = Math.round((base1kg + extraKg * perKg) * 1.25);
+        weightBracketLabel = 'بسته سنگین (' + (gross / 1000).toFixed(1) + ' کیلوگرم با کارتن سایز ۴+)';
+        cartonSizeLabel = 'کارتن پستی سایز ۴ به بالا';
+        cartonFee = 47000; // بهای کارتن سایز ۴ به بالا
       }
       if (metroPct > 0) basePost = Math.round(basePost * (1 + metroPct / 100));
 
-      // بیمه پلکانی واقعی شرکت ملی پست بر اساس ارزش کالا
+      // بیمه و تعهد غرامت پلکانی نرخ‌نامه شرکت ملی پست بر اساس ارزش واقعی کالا
       var insuranceFee = 4000;
-      var insuranceTierLabel = 'پایه اجباری (تا ۴ میلیون)';
+      var insuranceTierLabel = 'پایه تا ۴ میلیون';
       if (subtotal <= 4000000) {
         insuranceFee = 4000;
-        insuranceTierLabel = 'پایه اجباری (تا ۴ میلیون)';
+        insuranceTierLabel = 'پایه تا ۴ میلیون';
       } else if (subtotal <= 30000000) {
         insuranceFee = Math.round(subtotal * 0.002);
         insuranceTierLabel = '۲ در هزار ارزش (۴ تا ۳۰ میلیون)';
@@ -2812,9 +2823,8 @@
         insuranceTierLabel = '۳ در هزار ارزش (بالای ۵۰ میلیون)';
       }
 
-      var postalServiceFee = 3000; // حق ثبت بارکد الکترونیکی و پیامک اطلاع‌رسانی پستی
-      var taxFee = Math.round((basePost + cartonFee + insuranceFee + postalServiceFee) * 0.10);
-      var shipCost = basePost + cartonFee + insuranceFee + postalServiceFee + taxFee;
+      var vatFee = Math.round((basePost + cartonFee + insuranceFee) * 0.10);
+      var shipCost = basePost + cartonFee + insuranceFee + vatFee;
 
       return {
         shippingCost: shipCost,
@@ -2828,10 +2838,10 @@
         metroSurchargePercent: metroPct,
         basePostCost: basePost,
         packagingCartonFee: cartonFee,
+        declaredValueToman: subtotal,
         insuranceFee: insuranceFee,
         insuranceTierLabel: insuranceTierLabel,
-        postalServiceFee: postalServiceFee,
-        taxAndCod24Fee: taxFee
+        vatFee: vatFee
       };
     }
 
@@ -2905,20 +2915,20 @@
 
       var listEl = document.getElementById('cartItemsList');
       var formWrap = document.getElementById('onlineCheckoutFormWrap');
-      var cod24Box = document.getElementById('cod24ShippingBreakdownBox');
+      var postIrBox = document.getElementById('postIrShippingBreakdownBox');
       if (!listEl) return;
 
       if (CART.length === 0) {
         listEl.innerHTML = '<div style="padding:20px;text-align:center;background:#FAF8F5;border-radius:12px;border:1px dashed #E6E0D6;">سبد خرید شما خالی است. لطفاً از بخش «🏪 محصولات» کالای مورد نظر خود را به سبد اضافه کنید.</div>';
         if (formWrap) formWrap.style.display = 'none';
-        if (cod24Box) cod24Box.innerHTML = '';
+        if (postIrBox) postIrBox.innerHTML = '';
         return;
       }
 
       var provEl = document.getElementById('chkProvince');
       var selectedProv = (provEl && provEl.value) ? provEl.value : 'خراسان جنوبی';
-      var cod24 = calculateStandaloneCod24Shipping(CART, selectedProv, subtotal);
-      var grandTotal = subtotal + cod24.shippingCost;
+      var postCalc = calculateStandalonePostIrShipping(CART, selectedProv, subtotal);
+      var grandTotal = subtotal + postCalc.shippingCost;
 
       var html = '<div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">';
       for (var j = 0; j < CART.length; j++) {
@@ -2945,29 +2955,29 @@
       html +=
         '<div style="background:#FAF8F5;border:1px solid #E6E0D6;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;font-size:13px;">' +
           '<div style="display:flex;justify-content:space-between;color:#6B635B;"><span>جمع مبلغ کالاها:</span><strong>' + toFaNum(subtotal) + ' تومان</strong></div>' +
-          '<div style="display:flex;justify-content:space-between;color:#1C1917;"><span>📮 پست پیشتاز کد۲۴ (' + toFaNum(cod24.totalGrossGrams) + ' گرم · ' + selectedProv + ' · شامل ' + toFaNum(cod24.insuranceFee) + ' ت بیمه):</span><strong style="color:#9E1B1B;">' + toFaNum(cod24.shippingCost) + ' تومان</strong></div>' +
+          '<div style="display:flex;justify-content:space-between;color:#1C1917;"><span>📮 پست پیشتاز شرکت ملی پست (' + toFaNum(postCalc.totalGrossGrams) + ' گرم · ' + selectedProv + ' · شامل ' + toFaNum(postCalc.insuranceFee) + ' ت بیمه):</span><strong style="color:#9E1B1B;">' + toFaNum(postCalc.shippingCost) + ' تومان</strong></div>' +
           '<div style="display:flex;justify-content:space-between;align-items:center;padding-top:8px;margin-top:4px;border-top:1px dashed #D6CFC2;font-size:15px;font-weight:900;color:#15803D;"><span>مبلغ کل قابل پرداخت:</span><span>' + toFaNum(grandTotal) + ' تومان</span></div>' +
         '</div>';
       listEl.innerHTML = html;
 
-      if (cod24Box) {
-        cod24Box.innerHTML =
+      if (postIrBox) {
+        postIrBox.innerHTML =
           '<div style="background:#FFFBEB;border:1px solid #D4AF37;border-radius:12px;padding:12px 14px;font-size:11.5px;line-height:1.9;">' +
             '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">' +
-              '<strong style="color:#92400E;font-size:12.5px;">📮 محاسبه دقیق تعرفه رسمی پست پیشتاز کد۲۴ ۱۴۰۵ (بدون تخفیف)</strong>' +
-              '<a href="https://cod24.ir" target="_blank" rel="noopener noreferrer" style="background:#1C1917;color:#D4AF37;padding:3px 9px;border-radius:6px;font-size:10.5px;font-weight:bold;text-decoration:none;">🌐 سایت رسمی کد۲۴ (cod24.ir)</a>' +
+              '<strong style="color:#92400E;font-size:12.5px;">📮 تعرفه رسمی پست پیشتاز (نرخ‌نامه شرکت ملی پست ۱۴۰۵)</strong>' +
+              '<a href="https://post.ir" target="_blank" rel="noopener noreferrer" style="background:#1C1917;color:#D4AF37;padding:3px 9px;border-radius:6px;font-size:10.5px;font-weight:bold;text-decoration:none;">🌐 نرخ‌نامه رسمی post.ir</a>' +
             '</div>' +
             '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:6px;color:#44403C;">' +
-              '<div><strong>وزن کل با کارتن:</strong> ' + toFaNum(cod24.totalGrossGrams) + ' گرم (خالص ' + toFaNum(cod24.netWeightGrams) + ' گرم)</div>' +
-              '<div><strong>مسیر:</strong> زیرکوه ← ' + cod24.zoneLabel + (cod24.metroSurchargePercent > 0 ? ' (+' + toFaNum(cod24.metroSurchargePercent) + '٪ کلان‌شهر)' : '') + '</div>' +
-              '<div><strong>کرایه پایه پست ۱۴۰۵:</strong> ' + toFaNum(cod24.basePostCost) + ' تومان</div>' +
-              '<div><strong>بیمه (' + cod24.insuranceTierLabel + '):</strong> <span style="color:#15803D;font-weight:800;">' + toFaNum(cod24.insuranceFee) + ' تومان</span></div>' +
-              '<div><strong>' + cod24.cartonSizeLabel + ':</strong> ' + toFaNum(cod24.packagingCartonFee) + ' تومان</div>' +
-              '<div><strong>حق ثبت و پیامک + مالیات ۱۰٪:</strong> ' + toFaNum(cod24.postalServiceFee + cod24.taxAndCod24Fee) + ' تومان <span style="font-size:10px;color:#6B635B;">(' + toFaNum(cod24.postalServiceFee) + ' + ' + toFaNum(cod24.taxAndCod24Fee) + ')</span></div>' +
+              '<div><strong>وزن کل با کارتن:</strong> ' + toFaNum(postCalc.totalGrossGrams) + ' گرم (خالص ' + toFaNum(postCalc.netWeightGrams) + ' گرم)</div>' +
+              '<div><strong>مسیر:</strong> زیرکوه ← ' + postCalc.zoneLabel + (postCalc.metroSurchargePercent > 0 ? ' (+' + toFaNum(postCalc.metroSurchargePercent) + '٪ کلان‌شهر)' : '') + '</div>' +
+              '<div><strong>کرایه پایه پیشتاز ۱۴۰۵:</strong> ' + toFaNum(postCalc.basePostCost) + ' تومان</div>' +
+              '<div><strong>بیمه بر اساس قیمت کالا (' + toFaNum(postCalc.declaredValueToman) + ' ت · ' + postCalc.insuranceTierLabel + '):</strong> <span style="color:#15803D;font-weight:800;">' + toFaNum(postCalc.insuranceFee) + ' تومان</span></div>' +
+              '<div><strong>' + postCalc.cartonSizeLabel + ':</strong> ' + toFaNum(postCalc.packagingCartonFee) + ' تومان</div>' +
+              '<div><strong>مالیات بر ارزش افزوده (۱۰٪):</strong> ' + toFaNum(postCalc.vatFee) + ' تومان</div>' +
             '</div>' +
             '<div style="margin-top:6px;padding-top:6px;border-top:1px dashed #FDE68A;display:flex;justify-content:space-between;font-weight:900;color:#9E1B1B;font-size:12.5px;">' +
-              '<span>جمع دقیق تعرفه رسمی پست پیشتاز کد۲۴:</span>' +
-              '<span>' + toFaNum(cod24.shippingCost) + ' تومان</span>' +
+              '<span>جمع دقیق کرایه بر اساس نرخ‌نامه پست (post.ir):</span>' +
+              '<span>' + toFaNum(postCalc.shippingCost) + ' تومان</span>' +
             '</div>' +
           '</div>';
       }
@@ -3035,8 +3045,8 @@
       for (var i = 0; i < CART.length; i++) {
         subtotal += Number(CART[i].basePrice || 0) * (CART[i].qty || 1);
       }
-      var cod24Calc = calculateStandaloneCod24Shipping(CART, province, subtotal);
-      var total = subtotal + cod24Calc.shippingCost;
+      var postIrCalc = calculateStandalonePostIrShipping(CART, province, subtotal);
+      var total = subtotal + postIrCalc.shippingCost;
 
       var trackingCode = 'SD-' + Math.floor(1000 + Math.random() * 9000);
       var payRef = transferRef;
@@ -3055,8 +3065,8 @@
         paymentStatus: 'pending_verification',
         paymentRefId: payRef,
         subtotal: subtotal,
-        shippingCost: cod24Calc.shippingCost,
-        parcelWeightGrams: cod24Calc.totalGrossGrams,
+        shippingCost: postIrCalc.shippingCost,
+        parcelWeightGrams: postIrCalc.totalGrossGrams,
         discountAmount: 0,
         totalAmount: total,
         status: 'pending',
@@ -3120,7 +3130,7 @@
             '<div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;"><span>روش پرداخت:</span><strong style="color:#15803D;">' + payLabel + '</strong></div>' +
             '<div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;"><span>کد پیگیری / ۴ رقم کارت:</span><strong dir="ltr" style="font-family:monospace;word-break:break-all;">' + payRef + '</strong></div>' +
             '<div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;"><span>جمع کالاها:</span><strong>' + toFaNum(subtotal) + ' تومان</strong></div>' +
-            '<div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;"><span>کرایه پست پیشتاز کد۲۴ (' + toFaNum(cod24Calc.totalGrossGrams) + ' گرم · ' + province + '):</span><strong style="color:#9E1B1B;">' + toFaNum(cod24Calc.shippingCost) + ' تومان</strong></div>' +
+            '<div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;"><span>کرایه پست پیشتاز شرکت ملی پست (' + toFaNum(postIrCalc.totalGrossGrams) + ' گرم · ' + province + '):</span><strong style="color:#9E1B1B;">' + toFaNum(postIrCalc.shippingCost) + ' تومان</strong></div>' +
             '<div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;border-top:1px solid #E6E0D6;padding-top:6px;margin-top:6px;"><span>مبلغ کل واریزی:</span><strong style="color:#9E1B1B;font-size:14px;">' + toFaNum(total) + ' تومان</strong></div>' +
           '</div>' +
           '<div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">' +
@@ -3195,7 +3205,7 @@
             '<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 170px), 1fr));gap:8px;margin-bottom:12px;font-size:11px;">' +
               '<div style="background:#DCFCE7;border:1px solid #16A34A;color:#15803D;padding:8px 10px;border-radius:8px;font-weight:800;">۱. ثبت سفارش و کد پستی ۱۰ رقمی (' + (ord.postalCode || 'ثبت‌شده') + ') ✓</div>' +
               '<div style="background:' + (isVerified ? '#DCFCE7' : '#FEF3C7') + ';border:2px solid ' + (isVerified ? '#16A34A' : '#D97706') + ';color:' + (isVerified ? '#15803D' : '#B45309') + ';padding:8px 10px;border-radius:8px;font-weight:900;">' + (isVerified ? '۲. واریز بانکی توسط مدیریت تایید شد ✓' : '۲. در حال تایید واریز توسط مدیریت (جواد وندی) ⏳') + '</div>' +
-              '<div style="background:' + (isShipped ? '#DCFCE7' : '#F3F4F6') + ';border:1px solid ' + (isShipped ? '#16A34A' : '#D1D5DB') + ';color:' + (isShipped ? '#15803D' : '#6B7280') + ';padding:8px 10px;border-radius:8px;font-weight:800;word-break:break-all;">' + (isShipped ? '۳. ارسال شده با بارکد پستی: ' + (ord.postalBarcode || '') + ' ✓' : '۳. صدور بارکد ۲۴ رقمی پست پیشتاز 📦') + '</div>' +
+              '<div style="background:' + (isShipped ? '#DCFCE7' : '#F3F4F6') + ';border:1px solid ' + (isShipped ? '#16A34A' : '#D1D5DB') + ';color:' + (isShipped ? '#15803D' : '#6B7280') + ';padding:8px 10px;border-radius:8px;font-weight:800;word-break:break-all;">' + (isShipped ? (ord.postalBarcode ? '۳. ارسال شده با بارکد پستی: <a href="https://tracking.post.ir/?id=' + encodeURIComponent(ord.postalBarcode) + '" target="_blank" rel="noopener noreferrer" style="color:#1D4ED8;text-decoration:underline;font-family:monospace;">' + ord.postalBarcode + ' (پیگیری در post.ir ↗)</a> ✓' : '۳. ارسال شده با پست پیشتاز ✓') : '۳. صدور بارکد ۲۴ رقمی پست پیشتاز 📦') + '</div>' +
             '</div>' +
             '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px;color:#44403C;">' +
               '<div>مبلغ واریزی: <strong style="color:#9E1B1B;">' + toFaNum(ord.totalAmount) + ' تومان</strong> · مقصد: <strong>' + ord.province + '، ' + ord.city + '</strong></div>' +
@@ -3215,6 +3225,33 @@
     }
 
     // --- POSTAL ORDER TRACKING LOGIC ---
+    function openPostIrTrackingUrl(barcode) {
+      var clean = normalizeDigits(barcode || '').replace(/[^\d]/g, '');
+      var url = clean ? ('https://tracking.post.ir/?id=' + encodeURIComponent(clean)) : 'https://tracking.post.ir/';
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function openPostIrTrackingFromInput() {
+      var inp = document.getElementById('postalBarcodeInput');
+      var raw = inp ? (inp.value || '') : '';
+      var clean = normalizeDigits(raw);
+      if (/^\d{16,24}$/.test(clean)) {
+        openPostIrTrackingUrl(clean);
+        return;
+      }
+      for (var i = 0; i < ALL_ORDERS.length; i++) {
+        var ord = ALL_ORDERS[i];
+        if (
+          ord.postalBarcode &&
+          (normalizeDigits(ord.trackingCode) === clean || normalizeDigits(ord.customerPhone) === clean)
+        ) {
+          openPostIrTrackingUrl(ord.postalBarcode);
+          return;
+        }
+      }
+      openPostIrTrackingUrl('');
+    }
+
     function fillAndTrackPostal(code) {
       document.getElementById('postalBarcodeInput').value = code;
       trackPostalOrder();
@@ -3268,12 +3305,13 @@
               '<span style="background:#15803D;color:#fff;font-size:10px;padding:2px 8px;border-radius:4px;font-weight:bold;">پست پیشتاز ویژه</span>' +
             '</div>' +
             '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;background:#fff;padding:10px;border-radius:8px;border:1px solid #E6E0D6;margin-bottom:8px;">' +
-              '<span dir="ltr" style="font-family:monospace;font-size:13px;font-weight:bold;word-break:break-all;">' + barcode + '</span>' +
-              '<div style="display:flex;gap:6px;">' +
+              '<a href="https://tracking.post.ir/?id=' + encodeURIComponent(barcode) + '" target="_blank" rel="noopener noreferrer" dir="ltr" title="کلیک برای پیگیری در سایت post.ir" style="font-family:monospace;font-size:13px;font-weight:bold;word-break:break-all;color:#1D4ED8;text-decoration:underline;">' + barcode + ' ↗</a>' +
+              '<div style="display:flex;flex-wrap:wrap;gap:6px;">' +
+                '<a href="https://tracking.post.ir/?id=' + encodeURIComponent(barcode) + '" target="_blank" rel="noopener noreferrer" style="padding:6px 12px;background:#1D4ED8;color:#fff;border-radius:6px;font-size:11px;font-weight:bold;text-decoration:none;display:inline-flex;align-items:center;gap:4px;">🌐 پیگیری در سایت post.ir ↗</a>' +
                 '<button type="button" onclick="copyTextToClipboard(\'' + barcode + '\', \'بارکد ۲۴ رقمی پستی کپی شد.\')" style="padding:6px 12px;background:#F3EFEA;border:1px solid #E6E0D6;border-radius:6px;font-size:11px;font-weight:bold;cursor:pointer;">📋 کپی بارکد ۲۴ رقمی</button>' +
               '</div>' +
             '</div>' +
-            '<p style="font-size:11px;color:#6B635B;">بارکد پستی ۲۴ رقمی شما ثبت شده است و می‌توانید آن را کپی نمایید.</p>' +
+            '<p style="font-size:11px;color:#6B635B;">با کلیک روی بارکد پستی یا دکمه «پیگیری در سایت post.ir»، مستقیماً وارد صفحه رهگیری مرسوله در سایت شرکت ملی پست می‌شوید.</p>' +
           '</div>' :
           '<div style="padding:10px;background:#FAF8F5;border:1px solid #E6E0D6;border-radius:8px;font-size:12px;color:#D97706;margin-bottom:12px;">مرسوله در حال بسته‌بندی در فروشگاه است و به محض تحویل به باجه پست، بارکد ۲۴ رقمی در این بخش درج می‌شود.</div>';
 
@@ -3303,10 +3341,11 @@
             '</div>' +
             '<div style="background:#FAF8F5;border:1px solid #E6E0D6;border-radius:10px;padding:12px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">' +
               '<div style="min-width:0;max-width:100%;">' +
-                '<div style="font-size:11px;color:#6B635B;margin-bottom:2px;">بارکد رهگیری پست پیشتاز:</div>' +
-                '<div dir="ltr" style="font-family:monospace;font-size:14px;font-weight:bold;word-break:break-all;color:#1C1917;">' + barcode + '</div>' +
+                '<div style="font-size:11px;color:#6B635B;margin-bottom:2px;">بارکد رهگیری پست پیشتاز (روی بارکد بزنید):</div>' +
+                '<a href="https://tracking.post.ir/?id=' + encodeURIComponent(barcode) + '" target="_blank" rel="noopener noreferrer" dir="ltr" title="کلیک برای پیگیری در سایت post.ir" style="font-family:monospace;font-size:14px;font-weight:bold;word-break:break-all;color:#1D4ED8;text-decoration:underline;display:inline-block;">' + barcode + ' ↗</a>' +
               '</div>' +
-              '<div style="display:flex;gap:8px;">' +
+              '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
+                '<a href="https://tracking.post.ir/?id=' + encodeURIComponent(barcode) + '" target="_blank" rel="noopener noreferrer" style="padding:8px 14px;background:#1D4ED8;color:#fff;border-radius:8px;font-size:12px;font-weight:bold;text-decoration:none;display:inline-flex;align-items:center;gap:5px;">🌐 پیگیری در سایت post.ir ↗</a>' +
                 '<button type="button" onclick="copyTextToClipboard(\'' + barcode + '\', \'بارکد پستی ۲۴ رقمی کپی شد.\')" style="padding:8px 14px;background:#fff;border:1px solid #E6E0D6;border-radius:8px;font-size:12px;font-weight:bold;cursor:pointer;">📋 کپی بارکد ۲۴ رقمی</button>' +
               '</div>' +
             '</div>' +
@@ -3606,6 +3645,7 @@
                   '<option value="delivered"' + (ord.status === 'delivered' ? ' selected' : '') + '>۴. تحویل شد به مشتری</option>' +
                 '</select>' +
                 '<button type="button" class="btn-primary" style="padding:6px 12px;font-size:11px;" onclick="saveOrderPostalBarcode(\'' + ord.id + '\')">💾 ذخیره وضعیت و بارکد</button>' +
+                (bc ? '<a href="https://tracking.post.ir/?id=' + encodeURIComponent(bc) + '" target="_blank" rel="noopener noreferrer" class="btn-outline" style="padding:6px 10px;font-size:11px;color:#1D4ED8;border-color:#93C5FD;text-decoration:none;">🌐 پیگیری در post.ir ↗</a>' : '') +
                 (bc ? '<button type="button" class="btn-outline" style="padding:6px 10px;font-size:11px;" onclick="copyOrderPostalSms(\'' + ord.id + '\')">📋 کپی پیامک بارکد</button>' : '') +
               '</div>' +
             '</div>';
