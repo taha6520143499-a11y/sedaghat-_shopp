@@ -619,7 +619,7 @@
                 </div>
                 <div>
                   <label style="font-size:11px;font-weight:bold;display:block;margin-bottom:4px;">قیمت پایه (تومان) *</label>
-                  <input type="number" id="newProdPrice" class="search-input" style="background:#fff;" dir="ltr" placeholder="495000" />
+                  <input type="text" inputmode="numeric" id="newProdPrice" class="search-input" style="background:#fff;" dir="ltr" placeholder="495000" />
                 </div>
                 <div>
                   <label style="font-size:11px;font-weight:bold;display:block;margin-bottom:4px;">واحد پایه فروش (مبنای محاسبه دقیق وزن‌ها) *</label>
@@ -696,7 +696,7 @@
                 <input type="tel" id="manOrdPhone" class="search-input" style="background:#fff;" dir="ltr" placeholder="شماره موبایل خریدار *" />
                 <input type="text" id="manOrdCity" class="search-input" style="background:#fff;" placeholder="شهر مقصد *" />
                 <input type="text" id="manOrdPostal" class="search-input" style="background:#fff;" dir="ltr" maxlength="10" placeholder="کد پستی ۱۰ رقمی" />
-                <input type="number" id="manOrdAmount" class="search-input" style="background:#fff;" dir="ltr" placeholder="مبلغ کل (تومان) *" />
+                <input type="text" inputmode="numeric" id="manOrdAmount" class="search-input" style="background:#fff;" dir="ltr" placeholder="مبلغ کل (تومان) *" />
                 <input type="text" id="manOrdBarcode" class="search-input" style="background:#fff;" dir="ltr" placeholder="بارکد پستی ۲۴ رقمی (اختیاری)" />
               </div>
               <div style="display:flex;gap:8px;">
@@ -1862,7 +1862,7 @@
             } catch (e) {}
             savePersistedProducts(false);
             renderProducts();
-            if (isAdminAuth) {
+            if (isAdminAuth && !isEditingAdminInput()) {
               renderAdminDashboard();
             }
           }
@@ -1935,7 +1935,7 @@
           } catch (e) {}
           updateBuyerVerifyAccess();
           renderPendingVerificationMenu();
-          if (isAdminAuth) {
+          if (isAdminAuth && !isEditingAdminInput()) {
             renderAdminDashboard();
           }
         }
@@ -1968,7 +1968,7 @@
           try {
             localStorage.setItem('sedaghat_standalone_messages_v1', JSON.stringify(CUSTOMER_MESSAGES));
           } catch (e) {}
-          if (isAdminAuth) renderAdminDashboard();
+          if (isAdminAuth && !isEditingAdminInput()) renderAdminDashboard();
         }
       }
 
@@ -2495,6 +2495,26 @@
       return res.replace(/[\s-]/g, '').trim().toUpperCase();
     }
 
+    function parseStandalonePrice(raw, fallback) {
+      var digits = normalizeDigits(String(raw === undefined || raw === null ? '' : raw)).replace(/[^\d]/g, '');
+      if (!digits) return fallback;
+      var parsed = Number(digits);
+      return isFinite(parsed) ? Math.max(0, parsed) : fallback;
+    }
+
+    function isEditingAdminInput() {
+      try {
+        var active = document.activeElement;
+        if (!active) return false;
+        var tag = String(active.tagName || '').toUpperCase();
+        if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') return false;
+        var adminSec = document.getElementById('sec-admin');
+        return Boolean(adminSec && adminSec.contains(active));
+      } catch (e) {
+        return false;
+      }
+    }
+
     function switchSection(sec) {
       var list = ['divar', 'crypto', 'news', 'ai', 'account', 'cart', 'tracking', 'admin', 'guide', 'verify'];
       for (var i = 0; i < list.length; i++) {
@@ -2720,8 +2740,10 @@
       if (!cartItems || cartItems.length === 0 || subtotal <= 0) {
         return {
           shippingCost: 0, netWeightGrams: 0, packagingTareGrams: 0, totalGrossGrams: 0,
-          weightBracketLabel: '۰ گرم', zoneLabel: 'درون‌استانی (خراسان جنوبی)', isMetro: false,
-          basePostCost: 0, packagingCartonFee: 0, insuranceFee: 0, taxAndCod24Fee: 0
+          weightBracketLabel: '۰ گرم', cartonSizeLabel: 'بدون کارتن',
+          zoneLabel: 'درون‌استانی (خراسان جنوبی)', isMetro: false, metroSurchargePercent: 0,
+          basePostCost: 0, packagingCartonFee: 0, insuranceFee: 0,
+          insuranceTierLabel: 'بیمه پایه', postalServiceFee: 0, taxAndCod24Fee: 0
         };
       }
       var netGrams = 0;
@@ -2737,33 +2759,62 @@
       var gross = Math.max(50, Math.round(netGrams + tare));
       var prov = String(province || 'خراسان جنوبی').trim();
       var adjList = ['خراسان رضوی', 'سمنان', 'یزد', 'کرمان', 'سیستان و بلوچستان'];
-      var metroList = ['تهران', 'خراسان رضوی', 'اصفهان', 'فارس', 'آذربایجان شرقی', 'البرز', 'خوزستان', 'قم'];
+      var capMetroList = ['تهران', 'البرز'];
+      var otherMetroList = ['خراسان رضوی', 'اصفهان', 'فارس', 'آذربایجان شرقی', 'خوزستان', 'قم'];
       var zone = (prov === 'خراسان جنوبی') ? 'in_province' : (adjList.indexOf(prov) !== -1 ? 'adjacent' : 'non_adjacent');
-      var zoneLabel = zone === 'in_province' ? 'درون‌استانی (خراسان جنوبی)' : (zone === 'adjacent' ? ('استان همجوار (' + prov + ')') : ('سایر استان‌ها (' + prov + ')'));
-      var isMetro = metroList.indexOf(prov) !== -1;
+      var zoneLabel = zone === 'in_province' ? 'درون‌استانی (خراسان جنوبی)' : (zone === 'adjacent' ? ('استان همجوار (' + prov + ')') : ('سایر استان‌ها / غیرهمجوار (' + prov + ')'));
+      var metroPct = capMetroList.indexOf(prov) !== -1 ? 20 : (otherMetroList.indexOf(prov) !== -1 ? 15 : 0);
+      var isMetro = metroPct > 0;
 
+      // تعرفه رسمی ۱۴۰۵ پست پیشتاز و کد۲۴ (بدون اعمال تخفیف)
       var basePost = 0;
       var weightBracketLabel = 'بسته سبک (تا ۵۰۰ گرم)';
+      var cartonSizeLabel = 'کارتن سایز ۱ + اجرت بسته‌بندی';
+      var cartonFee = 20000; // ۱۵,۰۰۰ کارتن سایز ۱ + ۵,۰۰۰ اجرت بسته‌بندی
+
       if (gross <= 500) {
-        basePost = zone === 'in_province' ? 21500 : (zone === 'adjacent' ? 26500 : 37500);
+        basePost = zone === 'in_province' ? 68000 : (zone === 'adjacent' ? 76500 : 85000);
       } else if (gross <= 1000) {
-        basePost = zone === 'in_province' ? 28000 : (zone === 'adjacent' ? 40000 : 45750);
-        weightBracketLabel = 'بسته استاندارد (۵۰۰ گرم تا ۱ کیلو)';
+        basePost = zone === 'in_province' ? 80000 : (zone === 'adjacent' ? 90000 : 100000);
+        weightBracketLabel = 'بسته استاندارد (۵۰۰ گرم تا ۱ کیلوگرم)';
+        cartonSizeLabel = 'کارتن سایز ۲ + اجرت بسته‌بندی';
+        cartonFee = 27000; // ۲۲,۰۰۰ کارتن سایز ۲ + ۵,۰۰۰ اجرت بسته‌بندی
       } else if (gross <= 2000) {
-        basePost = zone === 'in_province' ? 39000 : (zone === 'adjacent' ? 53000 : 62000);
+        basePost = zone === 'in_province' ? 92500 : (zone === 'adjacent' ? 105500 : 117500);
         weightBracketLabel = 'بسته متوسط (۱ تا ۲ کیلوگرم)';
+        cartonSizeLabel = 'کارتن سایز ۳ + اجرت بسته‌بندی';
+        cartonFee = 40000; // ۳۵,۰۰۰ کارتن سایز ۳ + ۵,۰۰۰ اجرت بسته‌بندی
       } else {
-        var base2kg = zone === 'in_province' ? 39000 : (zone === 'adjacent' ? 53000 : 62000);
+        var base2kg = zone === 'in_province' ? 92500 : (zone === 'adjacent' ? 105500 : 117500);
         var extraKg = Math.ceil((gross - 2000) / 1000);
-        var perKg = zone === 'in_province' ? 12000 : (zone === 'adjacent' ? 16000 : 20000);
+        var perKg = zone === 'in_province' ? 12500 : (zone === 'adjacent' ? 15500 : 17500);
         basePost = base2kg + extraKg * perKg;
-        weightBracketLabel = 'بسته سنگین (' + (gross / 1000).toFixed(1) + ' کیلوگرم)';
+        weightBracketLabel = 'بسته سنگین (' + (gross / 1000).toFixed(1) + ' کیلوگرم با کارتن)';
+        cartonSizeLabel = 'کارتن سایز ۴ به بالا + اجرت بسته‌بندی';
+        cartonFee = 55000; // ۴۷,۰۰۰ کارتن سایز ۴ + ۸,۰۰۰ اجرت بسته‌بندی مصوب
       }
-      if (isMetro) basePost = Math.round(basePost * 1.15);
-      var cartonFee = gross > 1000 ? 28000 : 18000;
-      var insuranceFee = Math.max(4000, Math.round(subtotal * 0.002));
-      var taxFee = Math.round((basePost + cartonFee + insuranceFee) * 0.10);
-      var shipCost = basePost + cartonFee + insuranceFee + taxFee;
+      if (metroPct > 0) basePost = Math.round(basePost * (1 + metroPct / 100));
+
+      // بیمه پلکانی واقعی شرکت ملی پست بر اساس ارزش کالا
+      var insuranceFee = 4000;
+      var insuranceTierLabel = 'پایه اجباری (تا ۴ میلیون)';
+      if (subtotal <= 4000000) {
+        insuranceFee = 4000;
+        insuranceTierLabel = 'پایه اجباری (تا ۴ میلیون)';
+      } else if (subtotal <= 30000000) {
+        insuranceFee = Math.round(subtotal * 0.002);
+        insuranceTierLabel = '۲ در هزار ارزش (۴ تا ۳۰ میلیون)';
+      } else if (subtotal <= 50000000) {
+        insuranceFee = Math.round(subtotal * 0.0025);
+        insuranceTierLabel = '۲.۵ در هزار ارزش (۳۰ تا ۵۰ میلیون)';
+      } else {
+        insuranceFee = Math.round(subtotal * 0.003);
+        insuranceTierLabel = '۳ در هزار ارزش (بالای ۵۰ میلیون)';
+      }
+
+      var postalServiceFee = 3000; // حق ثبت بارکد الکترونیکی و پیامک اطلاع‌رسانی پستی
+      var taxFee = Math.round((basePost + cartonFee + insuranceFee + postalServiceFee) * 0.10);
+      var shipCost = basePost + cartonFee + insuranceFee + postalServiceFee + taxFee;
 
       return {
         shippingCost: shipCost,
@@ -2771,11 +2822,15 @@
         packagingTareGrams: tare,
         totalGrossGrams: gross,
         weightBracketLabel: weightBracketLabel,
+        cartonSizeLabel: cartonSizeLabel,
         zoneLabel: zoneLabel,
         isMetro: isMetro,
+        metroSurchargePercent: metroPct,
         basePostCost: basePost,
         packagingCartonFee: cartonFee,
         insuranceFee: insuranceFee,
+        insuranceTierLabel: insuranceTierLabel,
+        postalServiceFee: postalServiceFee,
         taxAndCod24Fee: taxFee
       };
     }
@@ -2899,19 +2954,19 @@
         cod24Box.innerHTML =
           '<div style="background:#FFFBEB;border:1px solid #D4AF37;border-radius:12px;padding:12px 14px;font-size:11.5px;line-height:1.9;">' +
             '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">' +
-              '<strong style="color:#92400E;font-size:12.5px;">📮 محاسبه دقیق تعرفه کامل پست پیشتاز کد۲۴ (با بیمه و بدون تخفیف)</strong>' +
+              '<strong style="color:#92400E;font-size:12.5px;">📮 محاسبه دقیق تعرفه رسمی پست پیشتاز کد۲۴ ۱۴۰۵ (بدون تخفیف)</strong>' +
               '<a href="https://cod24.ir" target="_blank" rel="noopener noreferrer" style="background:#1C1917;color:#D4AF37;padding:3px 9px;border-radius:6px;font-size:10.5px;font-weight:bold;text-decoration:none;">🌐 سایت رسمی کد۲۴ (cod24.ir)</a>' +
             '</div>' +
-            '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:6px;color:#44403C;">' +
-              '<div><strong>وزن با کارتن پستی:</strong> ' + toFaNum(cod24.totalGrossGrams) + ' گرم (خالص ' + toFaNum(cod24.netWeightGrams) + ' گرم)</div>' +
-              '<div><strong>مبدا ← مقصد:</strong> زیرکوه خراسان جنوبی ← ' + cod24.zoneLabel + (cod24.isMetro ? ' (ضریب کلان‌شهر)' : '') + '</div>' +
-              '<div><strong>کرایه پایه پست:</strong> ' + toFaNum(cod24.basePostCost) + ' تومان</div>' +
-              '<div><strong>بیمه کامل مرسوله (۲ در هزار):</strong> <span style="color:#15803D;font-weight:800;">' + toFaNum(cod24.insuranceFee) + ' تومان</span></div>' +
-              '<div><strong>کارتن و بسته‌بندی:</strong> ' + toFaNum(cod24.packagingCartonFee) + ' تومان</div>' +
-              '<div><strong>مالیات ارزش افزوده (۱۰٪):</strong> ' + toFaNum(cod24.taxAndCod24Fee) + ' تومان</div>' +
+            '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:6px;color:#44403C;">' +
+              '<div><strong>وزن کل با کارتن:</strong> ' + toFaNum(cod24.totalGrossGrams) + ' گرم (خالص ' + toFaNum(cod24.netWeightGrams) + ' گرم)</div>' +
+              '<div><strong>مسیر:</strong> زیرکوه ← ' + cod24.zoneLabel + (cod24.metroSurchargePercent > 0 ? ' (+' + toFaNum(cod24.metroSurchargePercent) + '٪ کلان‌شهر)' : '') + '</div>' +
+              '<div><strong>کرایه پایه پست ۱۴۰۵:</strong> ' + toFaNum(cod24.basePostCost) + ' تومان</div>' +
+              '<div><strong>بیمه (' + cod24.insuranceTierLabel + '):</strong> <span style="color:#15803D;font-weight:800;">' + toFaNum(cod24.insuranceFee) + ' تومان</span></div>' +
+              '<div><strong>' + cod24.cartonSizeLabel + ':</strong> ' + toFaNum(cod24.packagingCartonFee) + ' تومان</div>' +
+              '<div><strong>حق ثبت و پیامک + مالیات ۱۰٪:</strong> ' + toFaNum(cod24.postalServiceFee + cod24.taxAndCod24Fee) + ' تومان <span style="font-size:10px;color:#6B635B;">(' + toFaNum(cod24.postalServiceFee) + ' + ' + toFaNum(cod24.taxAndCod24Fee) + ')</span></div>' +
             '</div>' +
             '<div style="margin-top:6px;padding-top:6px;border-top:1px dashed #FDE68A;display:flex;justify-content:space-between;font-weight:900;color:#9E1B1B;font-size:12.5px;">' +
-              '<span>جمع دقیق کرایه پستی کد۲۴ (با بیمه و بدون تخفیف):</span>' +
+              '<span>جمع دقیق تعرفه رسمی پست پیشتاز کد۲۴:</span>' +
               '<span>' + toFaNum(cod24.shippingCost) + ' تومان</span>' +
             '</div>' +
           '</div>';
@@ -3445,8 +3500,8 @@
               '</div>' +
             '</div>' +
             '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
-              '<input type="number" id="adm-prod-price-' + prod.id + '" value="' + prod.basePrice + '" dir="ltr" style="width:115px;padding:6px 8px;border:1px solid #E6E0D6;border-radius:6px;font-weight:bold;font-size:13px;background:#fff;" />' +
-              '<button type="button" class="btn-primary" style="padding:6px 10px;font-size:11px;" onclick="saveAdminProductPrice(\'' + prod.id + '\')">💾 ثبت قیمت</button>' +
+              '<input type="text" inputmode="numeric" id="adm-prod-price-' + prod.id + '" value="' + prod.basePrice + '" dir="ltr" style="width:120px;padding:6px 8px;border:2px solid rgba(158,27,27,0.3);border-radius:6px;font-weight:bold;font-size:13px;background:#fff;" />' +
+              '<button type="button" id="adm-save-price-btn-' + prod.id + '" class="btn-primary" style="padding:6px 10px;font-size:11px;" onclick="saveAdminProductPrice(\'' + prod.id + '\')">💾 ثبت قیمت</button>' +
               '<label for="quickRowProdImageFile" onclick="window.QUICK_PHOTO_PROD_ID=\'' + prod.id + '\';" class="btn-primary" style="padding:6px 10px;font-size:11px;background:#B45309;cursor:pointer;">📷 آپلود سریع عکس</label>' +
               '<button type="button" class="btn-primary" style="padding:6px 10px;font-size:11px;background:#15803D;" onclick="startEditAdminProduct(\'' + prod.id + '\')">✏️ ویرایش کامل و عکس</button>' +
               '<button type="button" class="btn-outline" style="padding:6px 10px;font-size:11px;color:' + (inStock ? '#B45309' : '#15803D') + ';" onclick="toggleAdminProductStock(\'' + prod.id + '\')">' + (inStock ? 'ناموجود کردن' : 'موجود کردن') + '</button>' +
@@ -3567,7 +3622,7 @@
           rHtml +=
             '<div style="background:#fff;border:1px solid #E6E0D6;border-radius:10px;padding:12px;">' +
               '<div style="font-size:12px;font-weight:bold;margin-bottom:6px;">' + r.title + ' (' + r.unit + ')</div>' +
-              '<input type="number" id="rate-price-' + r.id + '" value="' + r.priceToman + '" style="width:100%;padding:8px;border:2px solid rgba(158,27,27,0.3);border-radius:6px;font-size:14px;font-weight:bold;color:#9E1B1B;" />' +
+              '<input type="text" inputmode="numeric" dir="ltr" id="rate-price-' + r.id + '" value="' + r.priceToman + '" style="width:100%;padding:8px;border:2px solid rgba(158,27,27,0.3);border-radius:6px;font-size:14px;font-weight:bold;color:#9E1B1B;" />' +
             '</div>';
         }
         ratesGrid.innerHTML = rHtml;
@@ -3898,7 +3953,12 @@
     function saveAdminProductPrice(prodId) {
       var inp = document.getElementById('adm-prod-price-' + prodId);
       if (!inp) return;
-      var newPrice = Math.max(0, Number(inp.value) || 0);
+      var newPrice = parseStandalonePrice(inp.value, -1);
+      if (newPrice < 0) {
+        showStandaloneToast('لطفاً مبلغ قیمت جدید را به عدد وارد نمایید.');
+        return;
+      }
+      inp.value = String(newPrice);
       for (var i = 0; i < ALL_PRODUCTS.length; i++) {
         if (ALL_PRODUCTS[i].id === prodId) {
           ALL_PRODUCTS[i].basePrice = newPrice;
@@ -3907,7 +3967,12 @@
       }
       renderProducts();
       renderAdminDashboard();
-      showStandaloneToast('⏳ در حال ذخیره و انتشار قیمت جدید در سرور ابری...');
+      var savedBtn = document.getElementById('adm-save-price-btn-' + prodId);
+      if (savedBtn) {
+        savedBtn.innerText = '✔ ثبت شد';
+        savedBtn.style.background = '#15803D';
+      }
+      showStandaloneToast('⏳ در حال ذخیره و انتشار قیمت جدید (' + toFaNum(newPrice) + ' تومان) در سرور ابری...');
       savePersistedProducts(true).then(function(res) {
         if (res && res.ok) {
           showStandaloneToast('✅ قیمت جدید محصول در سرور ابری منتشر شد و در سایت بروزرسانی گردید.');
@@ -3961,7 +4026,7 @@
       var title = (document.getElementById('newProdTitle').value || '').trim();
       var subtitle = (document.getElementById('newProdSubtitle').value || '').trim() || 'محصول ممتاز قائنات و زیرکوه با تضمین اصالت';
       var cat = (document.getElementById('newProdCategory').value || 'saffron').trim();
-      var price = Number(document.getElementById('newProdPrice').value) || 450000;
+      var price = parseStandalonePrice(document.getElementById('newProdPrice').value, 450000);
       var weight = (document.getElementById('newProdWeight').value || '۱ مثقال (۴.۶ گرم)').trim();
       var tag = (document.getElementById('newProdTag').value || 'موجود و آماده ارسال').trim();
       if (!title) {
@@ -4146,7 +4211,11 @@
       for (var j = 0; j < ALL_RATES.length; j++) {
         var el = document.getElementById('rate-price-' + ALL_RATES[j].id);
         if (el) {
-          ALL_RATES[j].priceToman = Math.max(0, Number(el.value));
+          var parsedRate = parseStandalonePrice(el.value, -1);
+          if (parsedRate >= 0) {
+            ALL_RATES[j].priceToman = parsedRate;
+            el.value = String(parsedRate);
+          }
         }
       }
       try {
@@ -4218,7 +4287,7 @@
       var ph = (document.getElementById('manOrdPhone').value || '').trim();
       var city = (document.getElementById('manOrdCity').value || 'ایران').trim();
       var pc = normalizeDigits(document.getElementById('manOrdPostal').value || '1234567890');
-      var amount = Number(document.getElementById('manOrdAmount').value) || 495000;
+      var amount = parseStandalonePrice(document.getElementById('manOrdAmount').value, 495000);
       var bc = normalizeDigits(document.getElementById('manOrdBarcode').value || '');
       if (!name) {
         showStandaloneToast('لطفاً نام و نام خانوادگی خریدار را وارد نمایید.');
