@@ -161,7 +161,7 @@
       if ('caches' in window) {
         caches.keys().then(function (keys) {
           keys.forEach(function (k) {
-            if (k !== 'sedaghat-saffron-native-app-v45') {
+            if (k !== 'sedaghat-saffron-native-app-v48') {
               caches.delete(k).catch(function () {});
             }
           });
@@ -183,7 +183,7 @@
         } else {
           window.addEventListener('load', function () {
             navigator.serviceWorker
-              .register('/sw.js?v=45', { scope: '/' })
+              .register('/sw.js?v=48', { scope: '/' })
               .then(function (reg) {
                 reg.update().catch(function () {});
               })
