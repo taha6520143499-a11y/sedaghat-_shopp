@@ -1,7 +1,7 @@
 // Service Worker for Sedaghat Dried Fruits & Saffron (خشکبار صداقت)
 // v38: Instant 0ms install + self-healing cache purge + stuck client auto-reload for Iranian internet (نت ایران و نت ملی)
 
-const CACHE_NAME = 'sedaghat-saffron-native-app-v53';
+const CACHE_NAME = 'sedaghat-saffron-native-app-v54';
 
 self.addEventListener('install', () => {
   // Activate immediately without blocking on slow network downloads
