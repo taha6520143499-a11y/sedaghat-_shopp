@@ -1,7 +1,7 @@
 // Service Worker for Sedaghat Dried Fruits & Saffron (خشکبار صداقت)
 // v38: Instant 0ms install + self-healing cache purge + stuck client auto-reload for Iranian internet (نت ایران و نت ملی)
 
-const CACHE_NAME = 'sedaghat-saffron-native-app-v64';
+const CACHE_NAME = 'sedaghat-saffron-native-app-v65';
 
 self.addEventListener('install', () => {
   // Activate immediately without blocking on slow network downloads
@@ -67,7 +67,8 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(event.request)
         .then((response) => {
-          if (response && response.status === 200) {
+          const ct = (response.headers.get('content-type') || '').toLowerCase();
+          if (response && response.status === 200 && ct.includes('json')) {
             const clone = response.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
           }
@@ -133,12 +134,13 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Fonts & Images: Cache-First for speed on Iranian mobile networks
+  // Fonts & Images: Cache-First ONLY if content-type is NOT text/html (prevents 404/SPA HTML trap!)
   event.respondWith(
     caches.match(event.request).then((cachedResponse) => {
       const fetchPromise = fetch(event.request)
         .then((networkResponse) => {
-          if (networkResponse && networkResponse.status === 200) {
+          const ct = (networkResponse.headers.get('content-type') || '').toLowerCase();
+          if (networkResponse && networkResponse.status === 200 && !ct.includes('text/html')) {
             const responseToCache = networkResponse.clone();
             caches.open(CACHE_NAME).then((cache) => {
               cache.put(event.request, responseToCache);
